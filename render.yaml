@@ -1,0 +1,18 @@
+# Render.com deploy configuration for MediScan AI Backend (FastAPI)
+# Place this file at the project root when deploying to Render
+
+services:
+  - type: web
+    name: mediscan-ai-backend
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: TF_CPP_MIN_LOG_LEVEL
+        value: "3"
+      - key: TF_ENABLE_ONEDNN_OPTS
+        value: "0"
+      - key: PYTHONPATH
+        value: "."
+    # Free tier: 512 MB RAM – enough for this 1MB model
+    # Note: First request will be slow on free tier (cold start ~30s)
